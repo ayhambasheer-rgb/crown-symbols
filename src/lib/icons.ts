@@ -14,6 +14,12 @@ export type Icon = { name: string; en: string; ar: string; group: string; mirror
 /** o: outline path, s: solid path */
 export type Drawing = { o: string; s: string }
 export type Drawings = Record<string, Drawing>
+/** The icon that stands for each category. */
+export const GROUP_ICON: Record<string, string> = {
+  Vehicles: 'suv', Wash: 'foam', Cafe: 'coffee', 'Booking and payment': 'pay', Places: 'location',
+  'Messages and feedback': 'help', Account: 'account', 'Status and conditions': 'info', Controls: 'filter', Staff: 'staff_id',
+}
+
 export type Options = { style: Style; weight: Weight; size: Size; bg: Background }
 
 /** Icons are white on ink, and ink on white or orange. */

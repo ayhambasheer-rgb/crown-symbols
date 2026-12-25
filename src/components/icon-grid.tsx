@@ -1,56 +1,56 @@
 import { memo } from 'react'
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemHeader, ItemTitle } from '@/components/ui/item'
+import { Item, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Symbol } from '@/components/symbol'
 import { cn } from '@/lib/utils'
-import { SURFACE, pathOf, type Background, type Drawings, type Icon, type Style } from '@/lib/icons'
+import { pathOf, type Drawings, type Icon, type Style } from '@/lib/icons'
 
-type TileProps = { icon: Icon; path?: string; bg: Background; selected: boolean; onSelect: (name: string) => void }
+type TileProps = { icon: Icon; path?: string; selected: boolean; onSelect: (name: string) => void }
 
-const Tile = memo(function Tile({ icon, path, bg, selected, onSelect }: TileProps) {
+const Tile = memo(function Tile({ icon, path, selected, onSelect }: TileProps) {
   return (
     <Item
-      variant={selected ? 'muted' : 'outline'}
-      render={<button type="button" data-icon-name={icon.name} aria-pressed={selected} onClick={() => onSelect(icon.name)} />}
+      variant={selected ? 'muted' : 'default'}
+      className="flex-col flex-nowrap justify-start pt-4"
+      render={
+        <a
+          href={`#${icon.name}`}
+          data-icon-name={icon.name}
+          aria-current={selected || undefined}
+          onClick={(e) => {
+            e.preventDefault()
+            onSelect(icon.name)
+          }}
+        />
+      }
     >
-      <ItemHeader>
-        <div className={cn('grid aspect-square w-full place-items-center rounded-sm', SURFACE[bg])}>
-          <Symbol path={path} className="size-12" />
-        </div>
-      </ItemHeader>
-      <ItemContent>
-        <ItemTitle>{icon.en}</ItemTitle>
-        <ItemDescription lang="ar">{icon.ar}</ItemDescription>
-      </ItemContent>
+      <ItemMedia className={cn(selected && 'text-selected')}>
+        <Symbol path={path} className="size-8" />
+      </ItemMedia>
+      <ItemTitle className={cn('line-clamp-2 text-center', !selected && 'font-normal text-muted-foreground')}>{icon.en}</ItemTitle>
     </Item>
   )
 })
 
 type GridProps = {
   icons: Icon[]
-  drawings?: Drawings
+  drawings: Drawings
   style: Style
-  bg: Background
   selected: string
   onSelect: (name: string) => void
+  /** Show category headings */
+  headings: boolean
 }
 
-export function IconGrid({ icons, drawings, style, bg, selected, onSelect }: GridProps) {
+export function IconGrid({ icons, drawings, style, selected, onSelect, headings }: GridProps) {
   const groups = [...new Set(icons.map((i) => i.group))]
   return groups.map((group) => (
-    <section key={group} aria-label={group} className="flex flex-col gap-4">
-      <h2 className="font-heading text-xl font-bold">{group}</h2>
-      <ItemGroup className="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(9rem,1fr))]">
+    <section key={group} aria-label={group} className="flex flex-col gap-2">
+      {headings && <h2 className="text-sm font-medium">{group}</h2>}
+      <ItemGroup className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-1">
         {icons
           .filter((i) => i.group === group)
           .map((i) => (
-            <Tile
-              key={i.name}
-              icon={i}
-              path={drawings && pathOf(drawings[i.name], style)}
-              bg={bg}
-              selected={i.name === selected}
-              onSelect={onSelect}
-            />
+            <Tile key={i.name} icon={i} path={pathOf(drawings[i.name], style)} selected={i.name === selected} onSelect={onSelect} />
           ))}
       </ItemGroup>
     </section>

@@ -1,18 +1,27 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTheme } from 'next-themes'
 import { toast } from 'sonner'
-import { Button, buttonVariants } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { Kbd } from '@/components/ui/kbd'
+import { Separator } from '@/components/ui/separator'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { IconDetail } from '@/components/icon-detail'
 import { IconGrid } from '@/components/icon-grid'
-import { IconOptions } from '@/components/icon-options'
+import { LibrarySidebar } from '@/components/library-sidebar'
+import { LibraryToolbar } from '@/components/library-toolbar'
 import { Symbol } from '@/components/symbol'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { IN_CLAUDE } from '@/lib/claude'
 import {
-  BACKGROUNDS, SIZES, STYLES, WEIGHTS, asset, loadDrawings, loadIcons,
+  BACKGROUNDS, SIZES, STYLES, WEIGHTS, loadDrawings, loadIcons,
   type Drawings, type Icon, type Options,
 } from '@/lib/icons'
 
@@ -25,24 +34,33 @@ function fromLink() {
     size: pick(q.get('size'), SIZES, '24'),
     bg: pick(q.get('bg'), BACKGROUNDS, 'white'),
   }
-  return { icon: q.get('icon') ?? 'sport_car', options }
+  return { icon: q.get('icon') ?? 'sport_car', group: q.get('category'), options }
 }
 
 export default function App() {
   const [start] = useState(fromLink)
   const [options, setOptions] = useState(start.options)
   const [selected, setSelected] = useState(start.icon)
+  const [group, setGroup] = useState(start.group)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [icons, setIcons] = useState<Icon[]>([])
   const [drawings, setDrawings] = useState<Drawings>()
   const [failed, setFailed] = useState(false)
-  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const search = useRef<HTMLInputElement>(null)
+  const hasPanel = useMediaQuery('(min-width: 1280px)')
+  const isPhone = useMediaQuery('(max-width: 767px)')
+  const { resolvedTheme, setTheme } = useTheme()
 
   const change = useCallback((c: Partial<Options>) => setOptions((o) => ({ ...o, ...c })), [])
   const select = useCallback((name: string) => {
     setSelected(name)
     setOpen(true)
+  }, [])
+  const showGroup = useCallback((g: string | null) => {
+    setGroup(g)
+    setQuery('')
+    window.scrollTo({ top: 0 })
   }, [])
 
   useEffect(() => {
@@ -64,105 +82,182 @@ export default function App() {
   }, [options.weight, options.size])
   useEffect(() => {
     if (IN_CLAUDE) return
-    history.replaceState(null, '', '#' + new URLSearchParams({ icon: selected, ...options }))
-  }, [selected, options])
+    history.replaceState(null, '', '#' + new URLSearchParams({ icon: selected, ...(group && { category: group }), ...options }))
+  }, [selected, group, options])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || (e.target as HTMLElement).closest('input,textarea')) return
+      e.preventDefault()
+      search.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
+  const words = query.toLowerCase().replaceAll('_', ' ').split(/\s+/).filter(Boolean)
+  const searching = words.length > 0
+  const category = icons.some((i) => i.group === group) ? group : null
   const found = useMemo(() => {
-    const words = query.toLowerCase().replaceAll('_', ' ').split(/\s+/).filter(Boolean)
+    if (!searching) return category ? icons.filter((i) => i.group === category) : icons
     return icons.filter((i) => {
       const text = `${i.en} ${i.name} ${i.ar} ${i.group}`.toLowerCase().replaceAll('_', ' ')
       return words.every((w) => text.includes(w))
     })
-  }, [icons, query])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [icons, query, category])
   const icon = icons.find((i) => i.name === selected) ?? icons[0]
   const ready = icon && drawings
+  const title = searching ? 'Search results' : (category ?? 'All icons')
+  const detail = ready && <IconDetail icon={icon} options={options} drawings={drawings} onOptions={change} />
 
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className="flex items-center gap-3 bg-brand px-4 py-3 text-ink md:px-6">
-        <img src={asset('crown-logo.svg')} alt="Crown" className="h-8 w-auto md:h-10" />
-        <h1 className="font-heading text-xl font-bold md:text-2xl">Symbols</h1>
-        {!IN_CLAUDE && (
-          <a href={asset('crown-symbols.zip')} download className={buttonVariants({ className: 'ms-auto' })}>
-            <Symbol path={drawings?.download.o} data-icon="inline-start" />
-            <span className="max-sm:sr-only">Download all</span>
-          </a>
-        )}
-      </header>
+    <SidebarProvider>
+      <LibrarySidebar icons={icons} drawings={drawings} group={searching ? '' : category} onGroup={showGroup} />
+      <SidebarInset>
+        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
+          <SidebarTrigger className="-ml-1" />
+          <Separator orientation="vertical" className="mr-2 h-4! self-center!" />
+          <Breadcrumb className="max-sm:hidden">
+            <BreadcrumbList>
+              {title === 'All icons' ? (
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Icons</BreadcrumbPage>
+                </BreadcrumbItem>
+              ) : (
+                <>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink render={<button type="button" onClick={() => showGroup(null)} />}>Icons</BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{title}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              )}
+            </BreadcrumbList>
+          </Breadcrumb>
+          <InputGroup className="ml-auto max-w-xs">
+            <InputGroupInput
+              ref={search}
+              type="search"
+              aria-label="Search icons in English or Arabic"
+              placeholder="Search icons"
+              autoComplete="off"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <InputGroupAddon>
+              <Symbol path={drawings?.search.o} />
+            </InputGroupAddon>
+            <InputGroupAddon align="inline-end" className="max-md:hidden">
+              <Kbd>/</Kbd>
+            </InputGroupAddon>
+          </InputGroup>
+          {!IN_CLAUDE && (
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={resolvedTheme === 'dark' ? 'Use light theme' : 'Use dark theme'}
+              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+            >
+              <Symbol path={resolvedTheme === 'dark' ? drawings?.sunny.o : drawings?.night.o} />
+            </Button>
+          )}
+        </header>
 
-      <div className="flex flex-col gap-6 p-4 md:p-6">
-        <IconOptions options={options} onOptions={change} query={query} onQuery={setQuery} searchIcon={drawings?.search.o} />
+        <div className="flex flex-1 flex-col gap-8 p-4 md:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <h1 className="font-heading text-2xl font-semibold tracking-tight">{title}</h1>
+              <p role="status" className="text-sm text-muted-foreground">
+                {ready ? (found.length === 1 ? '1 icon' : `${found.length} icons`) : 'Loading'}
+              </p>
+            </div>
+            <LibraryToolbar options={options} onOptions={change} />
+          </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <main className="flex flex-col gap-8">
-            <p role="status" className="text-sm text-muted-foreground">
-              {ready && (found.length === 1 ? '1 icon' : `${found.length} icons`)}
-            </p>
-            {failed && !ready ? (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyTitle>The icons did not load</EmptyTitle>
-                  <EmptyDescription>Check your connection, then try again.</EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
-                  <Button onClick={() => location.reload()}>Try again</Button>
-                </EmptyContent>
-              </Empty>
-            ) : !ready ? (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(9rem,1fr))]">
-                {Array.from({ length: 12 }, (_, k) => (
-                  <Skeleton key={k} className="aspect-square w-full" />
-                ))}
-              </div>
-            ) : found.length === 0 ? (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <Symbol path={drawings.search.o} />
-                  </EmptyMedia>
-                  <EmptyTitle>No icons found</EmptyTitle>
-                  <EmptyDescription>Try another word, such as “car”, “pay” or “قهوة”.</EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
-                  <Button variant="outline" onClick={() => setQuery('')}>
-                    Clear search
-                  </Button>
-                </EmptyContent>
-              </Empty>
-            ) : (
-              <IconGrid icons={found} drawings={drawings} style={options.style} bg={options.bg} selected={icon.name} onSelect={select} />
-            )}
-          </main>
-
-          {isDesktop && ready && (
-            <aside aria-label="Selected icon" className="sticky top-6 max-h-[calc(100svh-3rem)] overflow-y-auto rounded-xl p-px">
-              <Card>
-                <CardHeader>
-                  <CardTitle>{icon.en}</CardTitle>
-                  <CardDescription lang="ar">{icon.ar}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <IconDetail icon={icon} options={options} drawings={drawings} />
-                </CardContent>
-              </Card>
-            </aside>
+          {failed && !ready ? (
+            <Empty>
+              <EmptyHeader>
+                <EmptyTitle>The icons did not load</EmptyTitle>
+                <EmptyDescription>Check your connection, then try again.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button onClick={() => location.reload()}>Try again</Button>
+              </EmptyContent>
+            </Empty>
+          ) : !ready ? (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-4">
+              {Array.from({ length: 24 }, (_, k) => (
+                <Skeleton key={k} className="h-22 w-full" />
+              ))}
+            </div>
+          ) : found.length === 0 ? (
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <Symbol path={drawings.search.o} />
+                </EmptyMedia>
+                <EmptyTitle>No icons found</EmptyTitle>
+                <EmptyDescription>Try another word, such as “car”, “pay” or “قهوة”.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button variant="outline" onClick={() => setQuery('')}>
+                  Clear search
+                </Button>
+              </EmptyContent>
+            </Empty>
+          ) : (
+            <IconGrid
+              icons={found}
+              drawings={drawings}
+              style={options.style}
+              selected={hasPanel || open ? icon.name : ''}
+              onSelect={select}
+              headings={searching || !category}
+            />
           )}
         </div>
-      </div>
+      </SidebarInset>
 
-      {!isDesktop && ready && (
+      {hasPanel && (
+        <Sidebar
+          side="right"
+          collapsible="none"
+          aria-label="Selected icon"
+          className="sticky top-0 h-svh border-l"
+          style={{ '--sidebar-width': '20rem' } as React.CSSProperties}
+        >
+          <SidebarHeader className="h-14 justify-center border-b px-4">
+            <h2 className="font-heading font-semibold">{icon?.en}</h2>
+          </SidebarHeader>
+          <SidebarContent>
+            <SidebarGroup className="p-4">{detail || <Skeleton className="aspect-square w-full" />}</SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      )}
+      {!hasPanel && !isPhone && ready && (
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>{icon.en}</SheetTitle>
+              <SheetDescription>{icon.group}</SheetDescription>
+            </SheetHeader>
+            <div className="overflow-y-auto px-4 pb-6">{detail}</div>
+          </SheetContent>
+        </Sheet>
+      )}
+      {isPhone && ready && (
         <Drawer open={open} onOpenChange={setOpen}>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>{icon.en}</DrawerTitle>
-              <DrawerDescription lang="ar">{icon.ar}</DrawerDescription>
+              <DrawerDescription>{icon.group}</DrawerDescription>
             </DrawerHeader>
-            <div className="overflow-y-auto p-4">
-              <IconDetail icon={icon} options={options} drawings={drawings} />
-            </div>
+            <div className="overflow-y-auto p-4">{detail}</div>
           </DrawerContent>
         </Drawer>
       )}
-    </div>
+    </SidebarProvider>
   )
 }

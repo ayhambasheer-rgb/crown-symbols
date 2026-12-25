@@ -38,7 +38,7 @@ npm run dev
 ```
 
 - `scripts/data.mjs` prepares the icon data and the download zip from `icons/`. It runs before every build, and stops if an icon file is missing or malformed.
-- shadcn components in `src/components/ui` are used as they come, with no edits. Crown colours and fonts are set only through the theme in `src/index.css`.
+- The layout follows the shadcn `sidebar-15` block. Components in `src/components/ui` are used as they come, with no edits. Crown colours and fonts are set only through the theme in `src/index.css`.
 - `npm run build:claude` makes a private preview that runs inside Claude.
 - `.mcp.json` connects Claude to the shadcn MCP server when a session starts in this folder.
 
