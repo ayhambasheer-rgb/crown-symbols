@@ -85,7 +85,7 @@ export default function App() {
         {!IN_CLAUDE && (
           <a href={asset('crown-symbols.zip')} download className={buttonVariants({ className: 'ms-auto' })}>
             <Symbol path={drawings?.download.o} data-icon="inline-start" />
-            Download<span className="max-sm:sr-only">all</span>
+            <span className="max-sm:sr-only">Download all</span>
           </a>
         )}
       </header>

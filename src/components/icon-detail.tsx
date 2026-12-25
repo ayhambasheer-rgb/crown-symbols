@@ -52,7 +52,7 @@ export function IconDetail({ icon, options, drawings }: Props) {
 
   return (
     <FieldGroup>
-      <div className={cn('relative aspect-square w-full rounded-lg border', SURFACE[bg])}>
+      <div className={cn('relative mx-auto aspect-square w-full max-w-xs rounded-lg border', SURFACE[bg])}>
         <svg viewBox="-3 -3 30 30" fill="none" stroke="currentColor" aria-hidden className="absolute inset-0">
           <path d={GRID} strokeWidth=".05" opacity=".28" />
           <path d="M2 2H22V22H2Z" strokeWidth=".08" strokeDasharray=".4 .3" opacity=".6" />
