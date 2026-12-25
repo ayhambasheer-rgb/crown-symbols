@@ -41,12 +41,20 @@ export function IconDetail({ icon, options, drawings, onOptions }: Props) {
 
   const copy = async (text: string, done: string) =>
     (await copyText(text)) ? toast.success(done) : toast.error('Copying was blocked by the browser. Use Download instead.')
+  const downloadSvg = async () => {
+    try {
+      await saveFile(new Blob([svg + '\n'], { type: 'image/svg+xml' }), `${file}.svg`)
+      toast.success(`${icon.en} downloaded`)
+    } catch {
+      toast.error('The SVG was not saved. You can copy it instead.')
+    }
+  }
   const downloadPng = async () => {
     try {
-      saveFile(await toPng(svgText(path, 512, iconColour(bg)), 512), `${file}_512.png`)
+      await saveFile(await toPng(svgText(path, 512, iconColour(bg)), 512), `${file}_512.png`)
       toast.success(`${icon.en} downloaded, 512 px`)
     } catch {
-      toast.error('The PNG could not be made. Download the SVG instead.')
+      toast.error('The PNG was not saved. You can copy the SVG instead.')
     }
   }
 
@@ -70,10 +78,7 @@ export function IconDetail({ icon, options, drawings, onOptions }: Props) {
         <Button
           variant="outline"
           className="h-11 text-[15px]"
-          onClick={() => {
-            saveFile(new Blob([svg + '\n'], { type: 'image/svg+xml' }), `${file}.svg`)
-            toast.success(`${icon.en} downloaded`)
-          }}
+          onClick={downloadSvg}
         >
           <Symbol path={drawings.download.o} size={20} className="size-5" />
           SVG

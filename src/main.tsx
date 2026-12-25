@@ -1,15 +1,21 @@
-import { StrictMode } from 'react'
+import { StrictMode, useSyncExternalStore, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ThemeProvider } from 'next-themes'
 import App from '@/App'
+import { readTheme, watchTheme } from '@/lib/claude'
 import { Toaster } from '@/components/ui/sonner'
 import '@/index.css'
 
+function Theme({ children }: { children: ReactNode }) {
+  const forced = useSyncExternalStore(watchTheme, readTheme)
+  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem forcedTheme={forced}>{children}</ThemeProvider>
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <Theme>
       <App />
       <Toaster position="bottom-center" />
-    </ThemeProvider>
+    </Theme>
   </StrictMode>,
 )

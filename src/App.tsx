@@ -9,9 +9,10 @@ import { IconDetail } from '@/components/icon-detail'
 import { IconGrid } from '@/components/icon-grid'
 import { OptionGroup } from '@/components/option-group'
 import { Symbol } from '@/components/symbol'
+import { IN_CLAUDE } from '@/lib/claude'
 import { cn } from '@/lib/utils'
 import {
-  BACKGROUNDS, SIZES, STYLES, WEIGHTS, loadDrawings, loadIcons,
+  BACKGROUNDS, SIZES, STYLES, WEIGHTS, asset, loadDrawings, loadIcons,
   type Drawings, type Icon, type Options,
 } from '@/lib/icons'
 
@@ -69,6 +70,7 @@ export default function App() {
     return () => { on = false }
   }, [options.weight, options.size])
   useEffect(() => {
+    if (IN_CLAUDE) return
     history.replaceState(null, '', '#' + new URLSearchParams({ icon: selected, ...options }))
   }, [selected, options])
 
@@ -85,15 +87,15 @@ export default function App() {
   return (
     <>
       <header className="flex items-center gap-3 bg-brand px-4 py-3 text-ink sm:gap-4 sm:px-6">
-        <img src="/crown-logo.svg" alt="Crown Car Wash & Cafe" className="box-content h-6 w-auto rounded-sm bg-white p-2 sm:h-9 sm:px-3" />
+        <img src={asset('crown-logo.svg')} alt="Crown Car Wash & Cafe" className="box-content h-6 w-auto rounded-sm bg-white p-2 sm:h-9 sm:px-3" />
         <h1 className="me-auto text-xl font-extrabold sm:text-3xl">Symbols</h1>
-        <a
-          href="/crown-symbols.zip"
+        {!IN_CLAUDE && <a
+          href={asset('crown-symbols.zip')}
           download
           className={cn(buttonVariants({ variant: 'outline' }), 'h-11 border-ink bg-transparent px-3 text-[15px] text-ink hover:bg-ink hover:text-white dark:border-ink dark:bg-transparent dark:hover:bg-ink')}
         >
           Download all
-        </a>
+        </a>}
       </header>
 
       <div className="z-10 flex flex-wrap items-end gap-x-5 gap-y-3 border-b bg-background px-4 py-3.5 sm:px-6 panel:sticky panel:top-0">
