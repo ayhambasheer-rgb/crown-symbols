@@ -1,0 +1,7 @@
+dist
+dist-claude
+node_modules
+source
+public/data
+public/crown-symbols.zip
+.mcp.json

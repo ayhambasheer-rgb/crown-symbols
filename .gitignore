@@ -7,3 +7,5 @@ public/data/
 public/crown-symbols.zip
 *.tsbuildinfo
 dist-claude/
+.vercel
+.env*
