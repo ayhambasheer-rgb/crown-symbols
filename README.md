@@ -27,7 +27,9 @@ icons/solid/300/24px/suv_wght300fill1_24px.svg
 
 ## Website
 
-Search, preview, copy and download. Built with Vite, React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
+**https://crown-symbols.vercel.app**
+
+Search, preview, copy and download. Every push to `main` updates it. Built with Vite, React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
 
 ```bash
 npm install
