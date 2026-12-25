@@ -1,0 +1,947 @@
+[
+ {
+  "name": "sport_car",
+  "en": "Sport car",
+  "ar": "سيارة رياضية",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "suv",
+  "en": "SUV",
+  "ar": "دفع رباعي",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "hatchback",
+  "en": "Hatchback",
+  "ar": "هاتشباك",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "pickup",
+  "en": "Pickup",
+  "ar": "بيك أب",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "van",
+  "en": "Van",
+  "ar": "فان",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "number_plate",
+  "en": "Number plate",
+  "ar": "رقم اللوحة",
+  "group": "Vehicles",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "garage",
+  "en": "My garage",
+  "ar": "سياراتي",
+  "group": "Vehicles",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "car_ready",
+  "en": "Car ready",
+  "ar": "السيارة جاهزة",
+  "group": "Vehicles",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "rinse",
+  "en": "Rinse",
+  "ar": "شطف",
+  "group": "Wash",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "foam",
+  "en": "Foam",
+  "ar": "رغوة",
+  "group": "Wash",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "wash_bay",
+  "en": "Wash bay",
+  "ar": "مسار الغسيل",
+  "group": "Wash",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "water",
+  "en": "Water",
+  "ar": "ماء",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "spray",
+  "en": "Spray",
+  "ar": "بخاخ",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "sponge",
+  "en": "Sponge",
+  "ar": "إسفنجة",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "bucket",
+  "en": "Bucket",
+  "ar": "دلو",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "vacuum",
+  "en": "Vacuum",
+  "ar": "شفط",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "dry",
+  "en": "Dry",
+  "ar": "تجفيف",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "wheels",
+  "en": "Wheels",
+  "ar": "جنوط",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "interior",
+  "en": "Interior",
+  "ar": "من الداخل",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "shine",
+  "en": "Shine",
+  "ar": "لمعة",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "protection",
+  "en": "Protection",
+  "ar": "حماية",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "air_freshener",
+  "en": "Air freshener",
+  "ar": "معطر",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "express",
+  "en": "Express",
+  "ar": "سريع",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "full_crown",
+  "en": "Full crown",
+  "ar": "تاج كامل",
+  "group": "Wash",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "coffee",
+  "en": "Coffee",
+  "ar": "قهوة",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "espresso",
+  "en": "Espresso",
+  "ar": "إسبريسو",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "tea",
+  "en": "Tea",
+  "ar": "شاي",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "takeaway",
+  "en": "Takeaway",
+  "ar": "سفري",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "iced_drink",
+  "en": "Iced drink",
+  "ar": "مشروب بارد",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "juice",
+  "en": "Juice",
+  "ar": "عصير",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "water_bottle",
+  "en": "Water bottle",
+  "ar": "ماء معبأ",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "milk",
+  "en": "Milk",
+  "ar": "حليب",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "coffee_beans",
+  "en": "Coffee beans",
+  "ar": "حبوب القهوة",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "cake",
+  "en": "Cake",
+  "ar": "كيك",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "donut",
+  "en": "Donut",
+  "ar": "دونات",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "cookie",
+  "en": "Cookie",
+  "ar": "كوكيز",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "ice_cream",
+  "en": "Ice cream",
+  "ar": "آيس كريم",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "sandwich",
+  "en": "Sandwich",
+  "ar": "ساندويتش",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "food",
+  "en": "Food",
+  "ar": "طعام",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "served",
+  "en": "Served",
+  "ar": "يوصلك",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "hot",
+  "en": "Hot",
+  "ar": "ساخن",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "cold",
+  "en": "Cold",
+  "ar": "بارد",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "plant_based",
+  "en": "Plant based",
+  "ar": "نباتي",
+  "group": "Cafe",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "book",
+  "en": "Book",
+  "ar": "حجز",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "reschedule",
+  "en": "Reschedule",
+  "ar": "تغيير الموعد",
+  "group": "Booking and payment",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "cancel_booking",
+  "en": "Cancel booking",
+  "ar": "إلغاء الحجز",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "hours",
+  "en": "Hours",
+  "ar": "ساعات العمل",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "history",
+  "en": "History",
+  "ar": "السجل",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "subscription",
+  "en": "Subscription",
+  "ar": "اشتراك",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "bag",
+  "en": "Bag",
+  "ar": "السلة",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "pay",
+  "en": "Pay",
+  "ar": "الدفع",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "wallet",
+  "en": "Wallet",
+  "ar": "المحفظة",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "cash",
+  "en": "Cash",
+  "ar": "نقدًا",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "receipt",
+  "en": "Receipt",
+  "ar": "الفاتورة",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "refund",
+  "en": "Refund",
+  "ar": "استرداد",
+  "group": "Booking and payment",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "offers",
+  "en": "Offers",
+  "ar": "العروض",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "coupon",
+  "en": "Coupon",
+  "ar": "قسيمة",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "discount",
+  "en": "Discount",
+  "ar": "خصم",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "membership",
+  "en": "Membership",
+  "ar": "العضوية",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "star",
+  "en": "Star",
+  "ar": "نجمة",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "qr_code",
+  "en": "QR code",
+  "ar": "رمز QR",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "scan",
+  "en": "Scan",
+  "ar": "مسح",
+  "group": "Booking and payment",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "location",
+  "en": "Location",
+  "ar": "الموقع",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "map",
+  "en": "Map",
+  "ar": "الخريطة",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "directions",
+  "en": "Directions",
+  "ar": "الاتجاهات",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "branch",
+  "en": "Branch",
+  "ar": "الفرع",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "parking",
+  "en": "Parking",
+  "ar": "موقف",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "ev_charging",
+  "en": "EV charging",
+  "ar": "شحن كهربائي",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "waiting_lounge",
+  "en": "Waiting lounge",
+  "ar": "صالة الانتظار",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "wifi",
+  "en": "Wi-Fi",
+  "ar": "واي فاي",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "prayer_room",
+  "en": "Prayer room",
+  "ar": "المصلى",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "restroom",
+  "en": "Restroom",
+  "ar": "دورة المياه",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "key_drop",
+  "en": "Key drop",
+  "ar": "تسليم المفتاح",
+  "group": "Places",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "alerts",
+  "en": "Alerts",
+  "ar": "التنبيهات",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "alerts_off",
+  "en": "Alerts off",
+  "ar": "إيقاف التنبيهات",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "help",
+  "en": "Help",
+  "ar": "مساعدة",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "call",
+  "en": "Call",
+  "ar": "اتصال",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "email",
+  "en": "Email",
+  "ar": "البريد",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "send",
+  "en": "Send",
+  "ar": "إرسال",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "share",
+  "en": "Share",
+  "ar": "مشاركة",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "camera",
+  "en": "Camera",
+  "ar": "الكاميرا",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "photo",
+  "en": "Photo",
+  "ar": "صورة",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "document",
+  "en": "Document",
+  "ar": "مستند",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "language",
+  "en": "Language",
+  "ar": "اللغة",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "happy",
+  "en": "Happy",
+  "ar": "راضٍ",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "unhappy",
+  "en": "Unhappy",
+  "ar": "غير راضٍ",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "favourite",
+  "en": "Favourite",
+  "ar": "المفضلة",
+  "group": "Messages and feedback",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "home",
+  "en": "Home",
+  "ar": "الرئيسية",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "account",
+  "en": "Account",
+  "ar": "حسابي",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "family",
+  "en": "Family and friends",
+  "ar": "العائلة والأصدقاء",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "settings",
+  "en": "Settings",
+  "ar": "الإعدادات",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "lock",
+  "en": "Lock",
+  "ar": "قفل",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "show",
+  "en": "Show",
+  "ar": "إظهار",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "hide",
+  "en": "Hide",
+  "ar": "إخفاء",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "edit",
+  "en": "Edit",
+  "ar": "تعديل",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "delete",
+  "en": "Delete",
+  "ar": "حذف",
+  "group": "Account",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "log_out",
+  "en": "Log out",
+  "ar": "تسجيل الخروج",
+  "group": "Account",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "info",
+  "en": "Info",
+  "ar": "معلومات",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "success",
+  "en": "Success",
+  "ar": "تم بنجاح",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "warning",
+  "en": "Warning",
+  "ar": "تحذير",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "error",
+  "en": "Error",
+  "ar": "خطأ",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "pending",
+  "en": "Pending",
+  "ar": "قيد الانتظار",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "offline",
+  "en": "Offline",
+  "ar": "غير متصل",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "sunny",
+  "en": "Sunny",
+  "ar": "مشمس",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "rain",
+  "en": "Rain",
+  "ar": "ممطر",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "night",
+  "en": "Night",
+  "ar": "ليلي",
+  "group": "Status and conditions",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "search",
+  "en": "Search",
+  "ar": "بحث",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "menu",
+  "en": "Menu",
+  "ar": "القائمة",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "close",
+  "en": "Close",
+  "ar": "إغلاق",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "add",
+  "en": "Add",
+  "ar": "إضافة",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "remove",
+  "en": "Remove",
+  "ar": "إنقاص",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "done",
+  "en": "Done",
+  "ar": "تم",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "next",
+  "en": "Next",
+  "ar": "التالي",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "back",
+  "en": "Back",
+  "ar": "رجوع",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "chevron_right",
+  "en": "Chevron right",
+  "ar": "سهم يمين",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "chevron_left",
+  "en": "Chevron left",
+  "ar": "سهم يسار",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "expand",
+  "en": "Expand",
+  "ar": "توسيع",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "collapse",
+  "en": "Collapse",
+  "ar": "طي",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "more",
+  "en": "More",
+  "ar": "المزيد",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "filter",
+  "en": "Filter",
+  "ar": "تصفية",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "sort",
+  "en": "Sort",
+  "ar": "ترتيب",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "grid_view",
+  "en": "Grid view",
+  "ar": "عرض شبكي",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "list_view",
+  "en": "List view",
+  "ar": "عرض قائمة",
+  "group": "Controls",
+  "mirror_in_arabic": true
+ },
+ {
+  "name": "refresh",
+  "en": "Refresh",
+  "ar": "تحديث",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "open_link",
+  "en": "Open link",
+  "ar": "فتح الرابط",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "download",
+  "en": "Download",
+  "ar": "تنزيل",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "upload",
+  "en": "Upload",
+  "ar": "رفع",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "copy",
+  "en": "Copy",
+  "ar": "نسخ",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "play",
+  "en": "Play",
+  "ar": "تشغيل",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "pause",
+  "en": "Pause",
+  "ar": "إيقاف مؤقت",
+  "group": "Controls",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "checklist",
+  "en": "Checklist",
+  "ar": "قائمة المهام",
+  "group": "Staff",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "reports",
+  "en": "Reports",
+  "ar": "التقارير",
+  "group": "Staff",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "stock_box",
+  "en": "Stock",
+  "ar": "المخزون",
+  "group": "Staff",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "staff_id",
+  "en": "Staff ID",
+  "ar": "بطاقة الموظف",
+  "group": "Staff",
+  "mirror_in_arabic": false
+ },
+ {
+  "name": "print",
+  "en": "Print",
+  "ar": "طباعة",
+  "group": "Staff",
+  "mirror_in_arabic": false
+ }
+]

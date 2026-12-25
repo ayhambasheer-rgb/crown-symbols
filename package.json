@@ -1,0 +1,17 @@
+{
+  "name": "crown-symbols",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crown Symbols: the interface icons of Crown Car Wash & Cafe",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=22.2"
+  },
+  "devDependencies": {
+    "shadcn": "^4.24.1"
+  }
+}

@@ -1,0 +1,5 @@
+fonttools
+skia-pathops
+numpy
+scipy
+pillow
