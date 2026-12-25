@@ -29,11 +29,8 @@ export function LibrarySidebar({ icons, drawings, group, onGroup }: Props) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" onClick={() => go(null)}>
-              <img src={asset('favicon.svg')} alt="" className="size-8" />
-              <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate font-heading font-semibold">Crown Symbols</span>
-                <span className="truncate text-xs text-muted-foreground">Icon library 1.0</span>
-              </div>
+              <img src={asset('crown-logo.svg')} alt="Crown" className="h-7 w-auto" />
+              <span className="text-muted-foreground">Symbols</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

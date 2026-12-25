@@ -5,6 +5,7 @@
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/noto-sans-arabic";
 
+/* Light theme only: nothing sets .dark, so the components never follow a dark system setting. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -80,37 +81,6 @@
     --sidebar-accent: #EAEFED;
     --sidebar-accent-foreground: #0F1E1D;
     --sidebar-border: #E3E8E6;
-    --sidebar-ring: #F65A00;
-}
-
-.dark {
-    color-scheme: dark;
-    --selected: #FF7A2E;
-    --background: #0F1E1D;
-    --foreground: #F4F7F6;
-    --card: #142624;
-    --card-foreground: #ffffff;
-    --popover: #162927;
-    --popover-foreground: #ffffff;
-    --primary: #F4F7F6;
-    --primary-foreground: #0F1E1D;
-    --secondary: #1C312E;
-    --secondary-foreground: #ffffff;
-    --muted: #1A2D2B;
-    --muted-foreground: #A3B4B1;
-    --accent: #213835;
-    --accent-foreground: #ffffff;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: rgb(255 255 255 / 11%);
-    --input: rgb(255 255 255 / 17%);
-    --ring: #F65A00;
-    --sidebar: #0B1716;
-    --sidebar-foreground: #F4F7F6;
-    --sidebar-primary: #F4F7F6;
-    --sidebar-primary-foreground: #0F1E1D;
-    --sidebar-accent: #1A2D2B;
-    --sidebar-accent-foreground: #F4F7F6;
-    --sidebar-border: rgb(255 255 255 / 11%);
     --sidebar-ring: #F65A00;
 }
 

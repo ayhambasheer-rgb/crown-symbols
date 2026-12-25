@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useTheme } from 'next-themes'
 import { toast } from 'sonner'
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
@@ -50,7 +49,6 @@ export default function App() {
   const search = useRef<HTMLInputElement>(null)
   const hasPanel = useMediaQuery('(min-width: 1280px)')
   const isPhone = useMediaQuery('(max-width: 767px)')
-  const { resolvedTheme, setTheme } = useTheme()
 
   const change = useCallback((c: Partial<Options>) => setOptions((o) => ({ ...o, ...c })), [])
   const select = useCallback((name: string) => {
@@ -153,16 +151,6 @@ export default function App() {
               <Kbd>/</Kbd>
             </InputGroupAddon>
           </InputGroup>
-          {!IN_CLAUDE && (
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={resolvedTheme === 'dark' ? 'Use light theme' : 'Use dark theme'}
-              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-            >
-              <Symbol path={resolvedTheme === 'dark' ? drawings?.sunny.o : drawings?.night.o} />
-            </Button>
-          )}
         </header>
 
         <div className="flex flex-1 flex-col gap-8 p-4 md:p-6">

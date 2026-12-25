@@ -12,11 +12,3 @@ export async function saveInClaude(data: Blob, filename: string) {
   if (!d) throw new Error('Downloads are not available here')
   await d.save({ filename, data })
 }
-
-/** Claude marks the page root with the theme the person uses. */
-export function watchTheme(onChange: () => void) {
-  const o = new MutationObserver(onChange)
-  o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => o.disconnect()
-}
-export const readTheme = () => (IN_CLAUDE ? document.documentElement.dataset.theme : undefined)
