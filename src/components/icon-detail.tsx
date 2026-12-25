@@ -82,7 +82,7 @@ export function IconDetail({ icon, options, drawings, onOptions }: Props) {
               <DropdownMenuGroup>
                 <DropdownMenuItem onClick={() => copy(svg('currentColor'), `${icon.en} copied for code`)}>
                   <Symbol path={drawings.copy.o} />
-                  Copy for code (currentColor)
+                  Copy for code
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => copy(`${file}.svg`, 'File name copied')}>
                   <Symbol path={drawings.document.o} />

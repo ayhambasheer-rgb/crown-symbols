@@ -6,7 +6,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
 import { Kbd } from '@/components/ui/kbd'
 import { Separator } from '@/components/ui/separator'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -97,10 +97,11 @@ export default function App() {
   const category = icons.some((i) => i.group === group) ? group : null
   const found = useMemo(() => {
     if (!searching) return category ? icons.filter((i) => i.group === category) : icons
-    return icons.filter((i) => {
-      const text = `${i.en} ${i.name} ${i.ar} ${i.group}`.toLowerCase().replaceAll('_', ' ')
-      return words.every((w) => text.includes(w))
-    })
+    const matches = (text: (i: Icon) => string) =>
+      icons.filter((i) => words.every((w) => text(i).toLowerCase().replaceAll('_', ' ').includes(w)))
+    const byName = matches((i) => `${i.en} ${i.name} ${i.ar}`)
+    // Fall back to the category, so "payment" still finds something
+    return byName.length ? byName : matches((i) => `${i.en} ${i.name} ${i.ar} ${i.group}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [icons, query, category])
   const icon = icons.find((i) => i.name === selected) ?? icons[0]
@@ -137,7 +138,7 @@ export default function App() {
           <InputGroup className="ml-auto max-w-xs">
             <InputGroupInput
               ref={search}
-              type="search"
+              role="searchbox"
               aria-label="Search icons in English or Arabic"
               placeholder="Search icons"
               autoComplete="off"
@@ -147,9 +148,24 @@ export default function App() {
             <InputGroupAddon>
               <Symbol path={drawings?.search.o} />
             </InputGroupAddon>
-            <InputGroupAddon align="inline-end" className="max-md:hidden">
-              <Kbd>/</Kbd>
-            </InputGroupAddon>
+            {query ? (
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setQuery('')
+                    search.current?.focus()
+                  }}
+                >
+                  <Symbol path={drawings?.close.o} />
+                </InputGroupButton>
+              </InputGroupAddon>
+            ) : (
+              <InputGroupAddon align="inline-end" className="max-md:hidden">
+                <Kbd>/</Kbd>
+              </InputGroupAddon>
+            )}
           </InputGroup>
         </header>
 
