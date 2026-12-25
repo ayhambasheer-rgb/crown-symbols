@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/noto-sans-arabic";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Mona Sans Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+    --font-sans: 'Noto Sans Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+    --color-brand: var(--brand);
+    --color-ink: var(--ink);
+    --breakpoint-panel: 56rem;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    color-scheme: light;
+    --brand: #F65A00;
+    --ink: #0F1E1D;
+    --background: #ffffff;
+    --foreground: #0F1E1D;
+    --card: #ffffff;
+    --card-foreground: #0F1E1D;
+    --popover: #ffffff;
+    --popover-foreground: #0F1E1D;
+    --primary: #0F1E1D;
+    --primary-foreground: #ffffff;
+    --secondary: #EDF0EF;
+    --secondary-foreground: #0F1E1D;
+    --muted: #EDF0EF;
+    --muted-foreground: #4A5957;
+    --accent: #E0E5E3;
+    --accent-foreground: #0F1E1D;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #C5CECC;
+    --input: #7C8C89;
+    --ring: #DB4C00;
+    --radius: 0.375rem;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #0F1E1D;
+    --foreground: #ffffff;
+    --card: #0F1E1D;
+    --card-foreground: #ffffff;
+    --popover: #0F1E1D;
+    --popover-foreground: #ffffff;
+    --primary: #ffffff;
+    --primary-foreground: #0F1E1D;
+    --secondary: #1B2D2B;
+    --secondary-foreground: #ffffff;
+    --muted: #1B2D2B;
+    --muted-foreground: #B4C0BE;
+    --accent: #294340;
+    --accent-foreground: #ffffff;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: #3A4F4C;
+    --input: #7C8C89;
+    --ring: #F65A00;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  h1, h2, h3, [data-slot='card-title'], [data-slot='sheet-title'] { font-family: var(--font-heading); font-stretch: 112.5%; }
+}

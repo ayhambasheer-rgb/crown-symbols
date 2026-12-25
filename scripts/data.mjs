@@ -1,11 +1,11 @@
-// Builds the website into dist/ from icons/ and icons.json. No dependencies.
+// Prepares what the website needs, in public/, from icons/ and icons.json.
 // Stops with an error if any icon file is missing or malformed.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { deflateRawSync, crc32 } from 'node:zlib'
 
-export const STYLES = { outline: '', solid: 'fill1' }
-export const WEIGHTS = [200, 300, 400]
-export const SIZES = [20, 24, 40, 48]
+const STYLES = { outline: '', solid: 'fill1' }
+const WEIGHTS = [200, 300, 400]
+const SIZES = [20, 24, 40, 48]
 
 const icons = JSON.parse(readFileSync('icons.json', 'utf8'))
 const path = (style, w, z, n) => `icons/${style}/${w}/${z}px/${n}_wght${w}${STYLES[style]}_${z}px.svg`
@@ -16,10 +16,9 @@ const parse = f => {
   return p
 }
 
-rmSync('dist', { recursive: true, force: true })
-mkdirSync('dist/data', { recursive: true })
-cpSync('site', 'dist', { recursive: true })
-writeFileSync('dist/data/icons.json', JSON.stringify(icons))
+rmSync('public/data', { recursive: true, force: true })
+mkdirSync('public/data', { recursive: true })
+writeFileSync('public/data/icons.json', JSON.stringify(icons))
 
 const zip = []
 for (const w of WEIGHTS) for (const z of SIZES) {
@@ -28,11 +27,11 @@ for (const w of WEIGHTS) for (const z of SIZES) {
     out[name] = { o: parse(path('outline', w, z, name))[0].d, s: parse(path('solid', w, z, name))[0].d }
     for (const st in STYLES) { const f = path(st, w, z, name); zip.push(['crown-symbols/' + f, readFileSync(f)]) }
   }
-  writeFileSync(`dist/data/${w}-${z}.json`, JSON.stringify(out))
+  writeFileSync(`public/data/${w}-${z}.json`, JSON.stringify(out))
 }
 zip.push(['crown-symbols/icons.json', readFileSync('icons.json')])
-writeFileSync('dist/crown-symbols.zip', makeZip(zip))
-console.log(`Built ${icons.length} icons, ${zip.length - 1} files`)
+writeFileSync('public/crown-symbols.zip', makeZip(zip))
+console.log(`Prepared ${icons.length} icons, ${zip.length - 1} files`)
 
 function makeZip(files) {
   const local = [], central = []; let offset = 0

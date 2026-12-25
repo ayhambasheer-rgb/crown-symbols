@@ -27,13 +27,19 @@ icons/solid/300/24px/suv_wght300fill1_24px.svg
 
 ## Website
 
-Search, preview, copy and download. It is a static site with no runtime dependencies.
+Search, preview, copy and download. Built with Vite, React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
 
 ```bash
-npm start
+npm install
 ```
 
-This builds `dist/` from `icons/` and serves it at http://localhost:4173. The build stops if an icon file is missing or malformed.
+```bash
+npm run dev
+```
+
+- `scripts/data.mjs` prepares the icon data and the download zip from `icons/`. It runs before every build, and stops if an icon file is missing or malformed.
+- shadcn components are in `src/components/ui`. Crown colours and fonts are set in `src/index.css`.
+- `.mcp.json` connects Claude to the shadcn MCP server when a session starts in this folder.
 
 ## Change or add an icon
 
