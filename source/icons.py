@@ -81,7 +81,10 @@ def make(w):
     spark=lambda x,y,s,k,r_:rd(raw(f'M{x} {y-s}C{x+k*.55} {y-k*1.300} {x+k*1.300} {y-k*.55} {x+s} {y}C{x+k*1.300} {y+k*.55} {x+k*.55} {y+k*1.300} {x} {y+s}C{x-k*.55} {y+k*1.300} {x-k*1.300} {y+k*.55} {x-s} {y}C{x-k*1.300} {y-k*.55} {x-k*.55} {y-k*1.300} {x} {y-s}Z'),r_)
     big=spark(10.300,13.700,10.600,2.700,.95);tw=lambda v:pl(f'M19.200 {2+v/2}V{7.400-v/2}M{16.500+v/2} 4.700H{21.900-v/2}',v)
     add('shine','Shine','لمعة',U(line(big),tw(w)),U(big,tw(max(w,1.500))))
-    auto('crown','Full crown','تاج كامل',rd(P((2,6),(7.7,11),(12,3.6),(16.3,11),(22,6),(20,20),(4,20)),1.1))
+    # crown: soft valleys, a jewel, and the logo's bar underneath
+    crn=lambda x,y,s,r_:rd(raw('M{} {}L{} {}Q{} {} {} {}L{} {}L{} {}Q{} {} {} {}L{} {}L{} {}H{}Z'.format(*[(x if k%2==0 else y)+s*v for k,v in enumerate((-10.5,-5.6,-4.7,-1.7,-4.1,-1.400,-3.800,-2,0,-11.200,3.800,-2,4.1,-1.400,4.7,-1.7,10.5,-5.6,8.4,5.600))],x-s*8.4)),r_)
+    cr=crn(12,11.700,1,1.500);jw=circ(12,12.800+.3*hv,1.250-.3*hv);cb=lambda v:H(4,20,22-v,v)
+    add('crown','Full crown','تاج كامل',U(line(cr),jw,cb(w)),U(X(cr,circ(12,12.800,1.4)),cb(max(w,1.500))))
     N1=len(I)
     # --- cafe
     cup=rd(raw(dt(3,17,9)+'V16A5 5 0 0 1 12 21H8A5 5 0 0 1 3 16Z'),1)
@@ -205,7 +208,7 @@ def make(w):
     add('qr_code','QR code','رمز QR',U(*[line(R(x,y,x+7,y+7,1)) for x,y in q3],*[B(x+2.7,y+2.7,x+4.3,y+4.3) for x,y in q3],qd),U(*[line(R(x,y,x+7,y+7,1)) for x,y in q3],*[B(x+2.7,y+2.7,x+4.3,y+4.3) for x,y in q3],qd))
     cr=pl(f'M{3+h} 7.500V5A{2-h+.8} {2-h+.8} 0 0 1 {5.300} {3+h}H7.500');both('scan','Scan','مسح',U(*[RT(cr,90*i) for i in range(4)],H(6,18,12-h)))
     both('refund','Refund','استرداد',pl(f'M{7.800+h} 3.750L{2.300+h} 9.250L{7.800+h} 14.750M{2.7+h} 9.250H15.500A5.375 5.375 0 0 1 15.400 {21-h}H7.500'))
-    cw=lambda v:pl('M7.300 9.600L9.900 11.700L12 8.700L14.100 11.700L16.700 9.600L15.900 15.700H8.100Z',v);auto('membership','Membership','العضوية',box(2,22,4,20),lines=[cw(w)],cuts=[cw(mk)])
+    cs=crn(12,13.200,.6,1);cw=lambda v:X(cs,inset(cs,min(v,1.5)));auto('membership','Membership','العضوية',box(2,22,4,20),lines=[cw(w)],cuts=[cw(mk)])
     sr=rd(P(*[(12+(11.400 if i%2==0 else 5.3)*math.sin(math.pi*i/5),13.000-(11.400 if i%2==0 else 5.3)*math.cos(math.pi*i/5)) for i in range(10)]),.8);auto('star','Star','نجمة',sr)
     both('history','History','السجل',pl(f'M{3+h} 4.300V8.700H7.500M{3.4+h} 8.300A8.700 8.700 0 1 1 {2.700+h} 13M12 7.300V12.300L15.300 14.300'))
     both('subscription','Subscription','اشتراك',pl('M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19.500M16.700 3L19.700 6L16.700 9M20 13V14.500A3.500 3.500 0 0 1 16.500 18H4.500M7.300 15L4.300 18L7.300 21'))
